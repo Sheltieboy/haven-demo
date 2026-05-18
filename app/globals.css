@@ -1,26 +1,183 @@
 @import "tailwindcss";
+@import "tw-animate-css";
 
+@custom-variant dark (&:is(.dark *));
+
+/* ─── Haven Design System — Tailwind v4 Theme ─────────────────────────────── */
+@theme {
+  /* Ivory */
+  --color-ivory-50: #FDFCF9;
+  --color-ivory-100: #FAF8F3;
+  --color-ivory-200: #F5F1E8;
+  --color-ivory-300: #EDE7D8;
+  --color-ivory-400: #E0D8C5;
+  --color-ivory-DEFAULT: #FAF8F3;
+
+  /* Stone */
+  --color-stone-50: #F8F6F2;
+  --color-stone-100: #F0EDE6;
+  --color-stone-200: #E4DFD4;
+  --color-stone-300: #D4CDB9;
+  --color-stone-400: #BFB69F;
+  --color-stone-500: #A89E87;
+  --color-stone-600: #8C8270;
+  --color-stone-DEFAULT: #F0EDE6;
+
+  /* Navy */
+  --color-navy-50: #EEF1F7;
+  --color-navy-100: #D4DCF0;
+  --color-navy-200: #A5B5DC;
+  --color-navy-300: #7490C9;
+  --color-navy-400: #4A6BB5;
+  --color-navy-500: #2A4B9E;
+  --color-navy-600: #1E3A7E;
+  --color-navy-700: #162D64;
+  --color-navy-800: #0F2150;
+  --color-navy-900: #0A1838;
+  --color-navy-DEFAULT: #1E3A7E;
+
+  /* Charcoal */
+  --color-charcoal-50: #F4F4F5;
+  --color-charcoal-100: #E4E4E7;
+  --color-charcoal-200: #C9C9CE;
+  --color-charcoal-300: #A8A8B0;
+  --color-charcoal-400: #85858F;
+  --color-charcoal-500: #66666E;
+  --color-charcoal-600: #4F4F57;
+  --color-charcoal-700: #3A3A42;
+  --color-charcoal-800: #27272E;
+  --color-charcoal-900: #18181C;
+  --color-charcoal-DEFAULT: #27272E;
+
+  /* Gold */
+  --color-gold-50: #FDF9EE;
+  --color-gold-100: #FAF0D0;
+  --color-gold-200: #F4DFA0;
+  --color-gold-300: #ECC96A;
+  --color-gold-400: #E4B23A;
+  --color-gold-500: #C9961E;
+  --color-gold-600: #A57816;
+  --color-gold-DEFAULT: #C9961E;
+
+  /* Fonts */
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-serif: var(--font-playfair), Georgia, serif;
+  --font-display: var(--font-playfair), Georgia, serif;
+
+  /* Shadows */
+  --shadow-haven-sm: 0 1px 3px 0 rgba(30,58,126,0.04), 0 1px 2px -1px rgba(30,58,126,0.04);
+  --shadow-haven-md: 0 4px 16px -2px rgba(30,58,126,0.08), 0 2px 6px -2px rgba(30,58,126,0.06);
+  --shadow-haven-lg: 0 12px 40px -4px rgba(30,58,126,0.12), 0 4px 16px -4px rgba(30,58,126,0.08);
+  --shadow-haven-xl: 0 24px 60px -8px rgba(30,58,126,0.16), 0 8px 24px -4px rgba(30,58,126,0.10);
+
+  /* Border radius */
+  --radius-2xl: 1rem;
+  --radius-3xl: 1.5rem;
+
+  /* Animation */
+  --animate-fade-in: fadeIn 0.4s ease-out;
+  --animate-fade-up: fadeUp 0.5s ease-out;
+  --animate-slide-in-right: slideInRight 0.3s ease-out;
+  --animate-shimmer: shimmer 2s linear infinite;
+}
+
+/* ─── App tokens ─────────────────────────────────────────────────────────────── */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --haven-ivory: #FAF8F3;
+  --haven-ivory-dark: #F0EDE6;
+  --haven-stone: #E4DFD4;
+  --haven-navy: #1E3A7E;
+  --haven-navy-deep: #0A1838;
+  --haven-charcoal: #27272E;
+  --haven-gold: #C9961E;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+/* ─── Base ───────────────────────────────────────────────────────────────────── */
+* { box-sizing: border-box; }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--haven-ivory);
+  color: var(--haven-charcoal);
+  font-family: var(--font-inter), system-ui, sans-serif;
+}
+
+/* ─── Scrollbar ──────────────────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #D4CDB9; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #A89E87; }
+
+::selection { background: rgba(30,58,126,0.15); color: var(--haven-charcoal); }
+
+:focus-visible {
+  outline: 2px solid rgba(30,58,126,0.4);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ─── Haven utility classes ─────────────────────────────────────────────────── */
+.haven-surface { background: var(--haven-ivory); border: 1px solid #E4DFD4; }
+.haven-panel { background: var(--haven-ivory-dark); border: 1px solid #D4CDB9; }
+.haven-card { background: #FFFFFF; border: 1px solid #E4DFD4; border-radius: 12px; box-shadow: 0 1px 3px rgba(30,58,126,0.04); }
+.haven-card-hover { transition: all 0.2s ease; }
+.haven-card-hover:hover { box-shadow: 0 4px 16px rgba(30,58,126,0.08); transform: translateY(-1px); border-color: #BFB69F; }
+
+.haven-heading { font-family: var(--font-playfair), Georgia, serif; letter-spacing: -0.02em; color: var(--haven-charcoal); }
+.haven-label { font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #8C8270; }
+
+.badge-urgent { background: #FEF2F2; color: #991B1B; border: 1px solid #FECACA; }
+.badge-warning { background: #FFFBEB; color: #92400E; border: 1px solid #FDE68A; }
+.badge-ok { background: #F0FDF4; color: #166534; border: 1px solid #BBF7D0; }
+.badge-info { background: #EFF6FF; color: #1E40AF; border: 1px solid #BFDBFE; }
+.badge-neutral { background: #F8F6F2; color: #4F4F57; border: 1px solid #E4DFD4; }
+
+/* ─── Glass ─────────────────────────────────────────────────────────────────── */
+.haven-glass {
+  backdrop-filter: blur(12px) saturate(1.2);
+  -webkit-backdrop-filter: blur(12px) saturate(1.2);
+  background: rgba(250,248,243,0.88);
+  border: 1px solid rgba(228,223,212,0.6);
+}
+
+/* ─── Skeleton shimmer ───────────────────────────────────────────────────────── */
+.skeleton-shimmer {
+  background: linear-gradient(90deg, #F0EDE6 25%, #E4DFD4 50%, #F0EDE6 75%);
+  background-size: 400% 100%;
+  animation: shimmer 1.5s ease-in-out infinite;
+}
+
+/* ─── Keyframes ─────────────────────────────────────────────────────────────── */
+@keyframes shimmer {
+  0% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(24px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* ─── PWA safe area ──────────────────────────────────────────────────────────── */
+* { -webkit-tap-highlight-color: transparent; }
+
+@supports (padding: env(safe-area-inset-bottom)) {
+  .pb-safe { padding-bottom: env(safe-area-inset-bottom); }
+  .pt-safe { padding-top: env(safe-area-inset-top); }
 }
